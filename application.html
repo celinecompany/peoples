@@ -121,6 +121,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("fundingApplicationForm");
     const button = document.getElementById("submitButton");
     const status = document.getElementById("formStatus");
+    const projectType = document.getElementById("projectType");
+    const params = new URLSearchParams(window.location.search);
+    const selectedProfile = params.get("industry") || params.get("service");
+    if (selectedProfile && projectType) {
+        projectType.value = selectedProfile;
+    }
 
     form.addEventListener("submit", async function (event) {
 
